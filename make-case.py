@@ -75,11 +75,11 @@ def page(fname, c):
     (here / f'case-{fname}.html').write_text(head + body, encoding='utf-8')
     print(f'case-{fname}.html', len(head + body))
 
-def sol(title, items):
+def sol(title, items, cls=''):
     # решения под живым экраном: снимок блока в масштабе 1:1 слева, текст справа; на телефоне снимок листается вбок
-    rows = ''.join(f'<div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="{h}"><img src="{im}" width="{w}" height="{hh}" alt="" loading="lazy" style="width:{w}px"></div><div><h3 class="cs-sol-h">{h}</h3><p class="cs-txt">{t}</p></div></div>' for im, w, hh, h, t in items)
+    rows = ''.join(f'<div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="{h}" data-focus="{(_ or [0])[0]}"><img src="{im}" width="{w}" height="{hh}" alt="" loading="lazy" style="width:{w}px"></div><div><h3 class="cs-sol-h">{h}</h3><p class="cs-txt">{t}</p></div></div>' for im, w, hh, h, t, *_ in items)
     return f'''
-    <section class="cs-blk cs-sol">
+    <section class="cs-blk cs-sol{cls}">
       <h2 class="cs-h">{title}</h2>
       {rows}
     </section>
@@ -91,7 +91,10 @@ def live(src, img, alt, card_h, phone=None):
     ph = f'<img class="sk-phone" src="{phone}" alt="{alt} on the phone" width="390" height="844">' if phone else ''
     return (f'<div class="case-shot sk-shot{" has-phone" if phone else ""}" id="caseShot" style="view-transition-name:crm-shot;--card-h:{card_h}"><img src="{img}" alt="{alt}"><iframe data-src="{src}" title="{alt}, live screen" tabindex="-1"></iframe></div>{ph}'
             f'<a class="case-full" href="{src}">Open the full screen →</a>')
-LIVE_JS = '''  // экран сам подгоняет масштаб под окно (zoom внутри прототипа); на вертикальном телефоне — только живая синяя карточка (?card)
+SOL_JS = '''
+  // на узком экране снимок решения листается вбок: открываем его на той части, о которой текст
+  document.querySelectorAll('.cs-sol-img[data-focus]').forEach(el => { el.scrollLeft = (el.scrollWidth - el.clientWidth) * +el.dataset.focus; });'''
+LIVE_JS = SOL_JS + '''  // экран сам подгоняет масштаб под окно (zoom внутри прототипа); на вертикальном телефоне — только живая синяя карточка (?card)
   const f = document.querySelector('#caseShot iframe'), mq = matchMedia('(max-width:767px) and (orientation:portrait)');
   const load = () => { const card = mq.matches; if (card && shot.classList.contains('has-phone')) return; f.classList.remove('ready'); shot.classList.toggle('sk-card', card); f.src = f.dataset.src + (card ? '?card' : ''); };
   const shot = document.getElementById('caseShot');
@@ -103,7 +106,7 @@ RENT = dict(
     lead='A CRM for a car rental: the fleet, bookings, handovers and money in one place.',
     facts=[('Client', 'Car rental, Phuket'), ('Role', 'Research, design, development'), ('Timeline', '2 months'), ('Team', '5 people')],
     shot='<div class="case-shot has-phone" id="caseShot" style="view-transition-name:crm-shot"><img src="img/crm-main.webp?v=3" alt="Sintara Rent CRM, main screen"></div><img class="sk-phone" src="img/rent/ph-today.webp?v=2" alt="Sintara Rent on the agent’s phone: today" width="390" height="805">',
-    note='<span class="note-d">The live main screen: open a card, scroll the cars, tick tasks in the day plan.</span><span class="note-m">The agent’s day on the phone: what to hand over and return. The live CRM screen opens on a wider display.</span>',
+    note='<span class="note-d">The live main screen: open a card, scroll the cars, tick tasks in the day plan.</span><span class="note-m">The agent’s day on the phone: what to hand over and return.</span>',
     noticed='Nobody knew which cars stood idle.', changed='The whole fleet on one screen.',
     num='73 <span>→</span> 87%', cap='fleet load over the season after the CRM',
     table=[('Response to a lead', '4 h', '9 min'), ('Lost leads', 'every fifth', 'almost zero'), ('Manual work', '12 h a week', '2 h'), ('Bookings in channels', 'WhatsApp, Excel, 4 chats', 'one window')],
@@ -158,9 +161,9 @@ SKLAD = dict(
     res_img='',
     blocks=sol('What we decided.', [
         ('img/sklad/priorities.webp', 344, 259, 'Two things before lunch', 'The blue card holds only what the manager must settle now: orders short on reserve and clients waiting longest. Reply to Arman Trade and the next client moves up.'),
-        ('img/sklad/week.webp', 574, 330, 'This week over the last', 'Bars are hours of sales, the line is the trend, the dashed line is last week. Branch, channel and manager filters sit on the chart, not in a menu.'),
+        ('img/sklad/week.webp', 574, 330, 'This week over the last', 'Bars are hours of sales, the line is the trend, the dashed line is last week. Branch, channel and manager filters sit on the chart, not in a menu.', 1),
         ('img/sklad/sales.webp', 368, 330, 'One big number, four that explain it', 'The daily average is large. Order size, conversion, orders a day and repeat clients stay small, so the eye reads them in that order.'),
-        ('img/sklad/hours.webp', 574, 204, 'The day by the hour', 'Every square is an order. Past the orange line the pale squares are the forecast from last Friday, so a slow afternoon shows up while there is still time to call.')]),
+        ('img/sklad/hours.webp', 574, 204, 'The day by the hour', 'Every square is an order. Past the orange line the pale squares are the forecast from last Friday, so a slow afternoon shows up while there is still time to call.', 1)], ' dup-top'),
     steps=[('Research', 'Two weeks at the warehouse and in sales: every path of an order from Kaspi to the truck.', '2 weeks'), ('Prototype', 'Clickable home, stock and picking screens tested with managers.', '3 weeks'),
            ('Build', 'ERP, CRM and warehouse modules, the scanner flow and links to Kaspi and 1C.', '7 weeks'), ('Launch and support', 'We moved the catalog and stock, trained the team and stay close.', 'ongoing')],
     next=('Sintara Rent', 'case-sintara-rent.html', 'img/crm-main.webp?v=3'),
@@ -172,16 +175,16 @@ LOGISTICS = dict(
     lead='A warehouse system for a logistics company: receiving, cells, picking and trucks on one screen for the shift manager.',
     facts=[('Client', 'Logistics and storage, Almaty'), ('Role', 'Research, design, development'), ('Timeline', '3 months'), ('Team', '5 people')],
     shot=live('case/logistics/index.html', 'img/case-logistics-live.webp', 'logistics.kaz, warehouse home', 392, 'img/logistics/ph-home.webp'),
-    note='<span class="note-d">The live warehouse screen: sign the act, move pallets out of zone A, open picking, close what needs attention.</span><span class="note-m">The warehouse home on the shift manager’s phone. The live desktop screen opens on a wider display.</span>',
+    note='<span class="note-d">The live warehouse screen: sign the act, move pallets out of zone A, open picking, close what needs attention.</span><span class="note-m">The warehouse home on the shift manager’s phone.</span>',
     noticed='Nobody saw the warehouse until a truck was late.', changed='The whole shift on one screen.',
     num='4 <span>→</span> 1', cap='trucks a week leaving late after the first month',
     table=[('Lost pallets', 'found at inventory', 'seen at receiving'), ('Overfilled zones', 'noticed by the crew', 'flagged at 90%'), ('Acts for shortages', 'paper, days later', 'signed in a minute'), ('Scanners offline', 'nobody knew', 'on the home screen')],
     res_img='',
     blocks=sol('What we decided.', [
         ('img/logistics/decision.webp', 344, 314, 'One decision at a time', 'The blue card shows the only thing the manager has to decide now: sign the act, post a surplus. When it is done, the next one slides in.'),
-        ('img/logistics/cells.webp', 472, 330, 'Every cell is a square', 'Ninety squares a zone. Over the 90% limit the zone turns orange, and the fix is one link: move 38 pallets to zone C.'),
-        ('img/logistics/flow.webp', 472, 330, 'The bottleneck pulses', 'Four stages of the day on one line. Only the late stage gets colour, so the eye lands on picking, not on the stages that are fine.'),
-        ('img/logistics/disc.webp', 576, 204, 'Shortage left, surplus right', 'Discrepancies are bars from zero. The size of a problem is clear before you read the numbers.')]) + '''
+        ('img/logistics/cells.webp', 472, 330, 'Every cell is a square', 'Ninety squares a zone. Over the 90% limit the zone turns orange, and the fix is one link: move 38 pallets to zone C.', 1),
+        ('img/logistics/flow.webp', 472, 330, 'The bottleneck pulses', 'Four stages of the day on one line. Only the late stage gets colour, so the eye lands on picking, not on the stages that are fine.', .5),
+        ('img/logistics/disc.webp', 576, 204, 'Shortage left, surplus right', 'Discrepancies are bars from zero. The size of a problem is clear before you read the numbers.', .5)]) + '''
     <section class="cs-blk cs-mob">
       <h2 class="cs-h">On the floor, from the phone.</h2>
       <p class="cs-txt">The shift manager walks the warehouse. The same decisions fit in one hand, one main action at the bottom.</p>

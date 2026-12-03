@@ -641,9 +641,9 @@ html[lang="en"] .hero-foot{padding-left:0}
 .sk-shot.sk-card{width:100%;aspect-ratio:344/var(--card-h,392);background:none}.sk-shot.sk-card>img{display:none}   /* телефон: одна живая карточка, снизу место под уведомление */
 .case-full{display:none;margin-top:12px;min-height:44px;align-items:center;font-size:16px;color:var(--fg)}
 .note-m{display:none}
-.sk-phone{display:none;width:100%;max-width:390px;height:auto;margin-top:clamp(20px,3svh,32px);border-radius:32px}
+.sk-phone{display:none;width:75%;max-width:390px;height:auto;margin-top:clamp(20px,3svh,32px);border-radius:32px}
 .cs-phones-flat img{height:auto;border-radius:32px}
-@media (max-width:767px) and (orientation:portrait){.case-shot.has-phone{display:none}.sk-phone{display:block}.dup-top figure:first-child{display:none}.case-full{display:inline-flex}.note-d{display:none}.note-m{display:inline}}
+@media (max-width:767px) and (orientation:portrait){.case-shot.has-phone{display:none}.sk-phone{display:block}.dup-top figure:first-child,.dup-top>.cs-sol-it:first-of-type{display:none}.case-full{display:inline-flex}.note-d{display:none}.note-m{display:inline}}
 .case-note{margin-top:14px;font-size:14px;color:var(--gr)}
 .case-head{margin-top:clamp(40px,7svh,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);row-gap:16px;align-items:end}
 .case-meta{grid-column:1/-1;font-size:14px;color:var(--gr)}
@@ -861,7 +861,7 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
 .cs-cal{overflow:visible}.case-page{overflow-x:clip}
 .cs-mkt-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;margin-top:clamp(40px,6svh,64px);align-items:start}
 .cs-film video{display:block;width:100%;aspect-ratio:9/16;background:#19181c;object-fit:cover}
-.cs-film{position:relative}.cs-play{position:absolute;left:50%;top:calc(50% - 16px);translate:-50% -50%;width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(25,24,28,.35);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}.cs-play:hover{background:rgba(25,24,28,.6)}
+.cs-film{position:relative}.cs-play{position:absolute;left:50%;top:72%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;border:0;background:#f4f2ee;color:#19181c;box-shadow:0 6px 24px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:background .2s}.cs-play:hover{background:#fff}
 .cs-posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cs-posts img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .cs-steps{list-style:none;margin-top:clamp(32px,5svh,48px)}
 .cs-steps li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(242,240,235,.14)}
@@ -871,7 +871,7 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
 .cs-sol-it{display:grid;grid-template-columns:minmax(0,576px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,9svh,104px)}
 .cs-sol-img img{display:block;max-width:100%;height:auto;border-radius:20px}   /* все вырезки в одном масштабе: 1:1 к экрану в 1440 */
 .cs-sol-h{font-weight:500;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
-@media (max-width:599px),(max-width:900px) and (orientation:portrait){.cs-sol-it{grid-template-columns:minmax(0,1fr);gap:20px}.cs-sol-img{overflow-x:auto;margin-right:calc(-1 * var(--pad));padding-bottom:10px}.cs-sol-img img{max-width:none}}
+@media (max-width:599px),(max-width:900px) and (orientation:portrait){.cs-sol-it{grid-template-columns:minmax(0,1fr);gap:20px}.cs-sol-img{overflow-x:auto;margin-right:calc(-1 * var(--pad));scrollbar-width:none}.cs-sol-img img{max-width:none}}
    /* телефон боком: снимок и текст рядом */
 .cs-next{display:block;margin-top:clamp(120px,16svh,200px);color:var(--fg)}
 .cs-next-n{margin-top:8px;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.05em}
