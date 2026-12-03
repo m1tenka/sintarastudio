@@ -2,7 +2,7 @@
    мышь слева от глаза листает эти кадры, вправо и вверх-вниз — небольшой сдвиг радужки.
    Глаз сам моргает поверх любого положения зрачка: веко взято из закрытого кадра видео,
    его край опускается по форме разреза глаза */
-(() => {
+window.makeEye = (canvas, opts = {}) => {
   const SRC = 'img/eye-frames.webp';          // спрайт: кадры сложены сверху вниз, 0 — взгляд прямо
   const FRAMES = 11;
   const BLINK = false;                         // моргание выключено (не понравилось), код оставлен
@@ -14,16 +14,14 @@
   const IRIS = .125;                          // радиус радужки в долях ширины кадра
   const LID = { x: .53, y: .49, rx: .34, ry: .21 };
   const NUDGE = { x: .022, y: .028 };         // программный сдвиг вправо и вверх-вниз
-  const CELL = 11, DIGITS = '0123456789', LEVELS = 10;
+  let CELL = 11; const DIGITS = '0123456789', LEVELS = 10;
 
-  const canvas = document.getElementById('eyeCanvas');
-  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RED_LEVELS = 6;
   const VIOLET = true, FLASH_MS = 1700;          // фиолетовый лейтмотив в глазу
-  const state = window.eyeDigits = { alpha: reduce ? 1 : 0, reveal: reduce ? 1 : 0,
-    red: new URLSearchParams(location.search).get('red') || 'none' }; // glint | planet | orbit | rim | none
+  const state = { alpha: reduce ? 1 : 0, reveal: reduce ? 1 : 0,
+    red: new URLSearchParams(location.search).get('red') || 'none', ...opts }; // glint | planet | orbit | rim | none
 
   let accent = (getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '139,92,255').split(',').map(Number);
   state.setBlik = k => { blik = BLIK[k] || blik; setBlikLo(); if (atlas) buildAtlas(); };
@@ -154,13 +152,13 @@
 
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    W = canvas.clientWidth; H = canvas.clientHeight; CELL = W < 900 ? 6 : 11;
     canvas.width = W * dpr; canvas.height = H * dpr;
     cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
     const mobile = W < 900;
-    const ew = mobile ? W * 2.1 : Math.max(W * 1.35, H * 2.3);
+    const ew = mobile ? Math.min(W, 560) * 1.2 : Math.max(W * 1.35, H * 2.3);
     const eh = ew * SH / SW;
-    const px = mobile ? W * .66 : W * .76, py = mobile ? H * .34 : H * .5;
+    const px = mobile ? W * .5 : W * .8, py = mobile ? Math.min(H * .5, 195) : H * .5;
     rect = { x: px - PUPIL.x * ew, y: py - PUPIL.y * eh, w: ew, h: eh, px, py };
     seeds = new Float32Array(cols * rows * 3);
     flashT = new Float32Array(cols * rows).fill(-1e9);
@@ -170,19 +168,20 @@
 
   addEventListener('pointermove', e => { hasMouse = true; mx = e.clientX; my = e.clientY; });
 
-  let last = 0;
+  let last = 0, odd = 0;
   function loop(t) {
     requestAnimationFrame(loop);
     const blinking = closed && t > blinkAt && t < blinkAt + BLINK_DOWN + BLINK_HOLD + BLINK_UP + 40;
-    if (t - last < (blinking ? 15 : 33)) return;   // во время моргания — 60 кадров/с
+    if (t - last < (blinking ? 15 : 41)) return;   // во время моргания — 60 кадров/с
     last = t;
     const r = canvas.getBoundingClientRect();
-    if (r.bottom < 0) return;
+    if (r.bottom < 0 || r.top > innerHeight || state.off) return;   // портфолио закрыло глаз
 
     let tx = 0, ty = 0;
-    if (hasMouse && !reduce) {
-      tx = Math.max(-1, Math.min(1, (mx - r.left - rect.px) / (W * .45)));
-      ty = Math.max(-1, Math.min(1, (my - r.top - rect.py) / (H * .45)));
+    if ((hasMouse || state.look) && !reduce) {
+      const lx = state.look ? state.look.x : mx, ly = state.look ? state.look.y : my;   // look — куда смотреть вместо курсора
+      tx = Math.max(-1, Math.min(1, ((state.mirror ? r.right - lx : lx - r.left) - rect.px) / (W * .45)));
+      ty = Math.max(-1, Math.min(1, (ly - r.top - rect.py) / (H * .45)));
     } else if (!reduce) { tx = Math.sin(t / 2600) * .6; ty = Math.sin(t / 3700) * .3; }
     gx += (tx - gx) * .1; gy += (ty - gy) * .1;
 
@@ -207,12 +206,16 @@
     ox = Math.max(0, gx) * NUDGE.x; oy = gy * NUDGE.y;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // через строку: в кадре перерисовываем только чётные или только нечётные строки — вызовов рисования вдвое меньше
+    // (аудит 26.11: ~5 250 drawImage за кадр стоили 40–59 мс, а ниже ~3 500 — около 13 мс); при моргании и в режиме линий — весь кадр
+    const whole = blinking || state.lines || reduce, par = whole ? 0 : (odd = 1 - odd), step = whole ? 1 : 2;
+    if (whole) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    else for (let yy = par; yy < Math.ceil(H / CELL); yy += 2) ctx.clearRect(0, yy * CELL * dpr, canvas.width, CELL * dpr);
     ctx.globalAlpha = state.alpha;
-    const c = CELL * dpr, aspect = SW / SH, rv = state.reveal;
+    const c = CELL * dpr, aspect = SW / SH, rv = Math.min(state.reveal, state.exit ?? 1);   // exit — исчезновение при прокрутке (scene.js), обратное появлению
     const flick = reduce ? 0 : .015 + .3 * (1 - rv);
     const read = Math.max(0, Math.min(1, -r.top / H));            // насколько прокручен первый экран
-    const flashRate = reduce ? 0 : 3e-5 * (1 + 3 * read);
+    const flashRate = reduce ? 0 : 3e-5 * (1 + 3 * read + 60 * (state.hot || 0));
     const maxD = Math.hypot(Math.max(rect.px, W - rect.px), Math.max(rect.py, H - rect.py));
     // красный слой — тоже из цифр
     const mode = state.red, redOn = Math.max(0, Math.min(1, (rv - .75) / .25));
@@ -220,6 +223,10 @@
     const pcx = rect.x + (pupX + ox) * rect.w, pcy = rect.y + (PUPIL.y + oy) * rect.h;   // зрачок сейчас
     const rcx = rect.x + PUPIL.x * rect.w, rcy = rect.y + PUPIL.y * rect.h;             // зрачок в покое
     const ts = t / 1000;
+    // где фиолетовый блик в зрачке — на его месте при прокрутке проявляется планета (sat.js)
+    state.glint = { x: rect.x + (PUPIL.x + IRIS * .17) * rect.w, y: rect.y + (PUPIL.y - IRIS * aspect * .15) * rect.h, r: blik.pr * IRIS * rect.w };
+    // текущий зрачок: блик виден только внутри него — глаз смотрит влево, зрачок уезжает и прячет блик
+    state.pupil = { x: state.mirror ? W - rect.x - pupX * rect.w : rect.x + pupX * rect.w, y: rect.y + PUPIL.y * rect.h, r: PUPIL_R * IRIS * rect.w };
     // планета-отражение: стоит на месте, как блик
     const plR = irisR * .17, plx = rcx - irisR * .16, ply = rcy - irisR * .2;
     const plTilt = -.32, plC = Math.cos(plTilt), plS = Math.sin(plTilt);
@@ -283,8 +290,10 @@
       }
       return 0;
     }
-    for (let y = 0; y < rows; y++) {
+    if (state.lines) { if (!lum || lum.length !== rows * cols) lum = new Float32Array(rows * cols); else lum.fill(0); }
+    for (let y = par; y < rows; y += step) {
       for (let x = 0; x < cols; x++) {
+        const X = state.mirror ? cols - 1 - x : x;   // зеркалим место цифры, а не саму цифру
         let u = ((x + .5) * CELL - rect.x) / rect.w, v = ((y + .5) * CELL - rect.y) / rect.h;
         if (u < 0 || u > 1 || v < 0 || v > 1) continue;
         const u0 = u, v0 = v;
@@ -314,22 +323,27 @@
           }
         }
         const i = (y * cols + x) * 3;
+        if (state.lines) {   // режим линий: копим яркость, рисуем после цикла
+          let q = l;
+          if (rv < 1) { const dd = Math.hypot((x + .5) * CELL - rect.px, (y + .5) * CELL - rect.py) / maxD; if (dd > rv * 1.25 - .12) q = 0; }
+          lum[y * cols + x] = q; continue;
+        }
         if (redOn > 0 && mode !== 'none') {
           const rd = redAt((x + .5) * CELL, (y + .5) * CELL) * redOn;
           if (rd > .08) {
             if (Math.random() < .08) seeds[i + 1] = Math.random();
             const lv = Math.min(RED_LEVELS - 1, Math.floor(rd * RED_LEVELS));
-            ctx.drawImage(atlasRed, Math.floor(seeds[i + 1] * 10) * c, lv * c, c, c, x * c, y * c, c, c);
+            ctx.drawImage(atlasRed, Math.floor(seeds[i + 1] * 10) * c, lv * c, c, c, X * c, y * c, c, c);
             continue;
           }
         }
         // блик в зрачке: отражение стоит на месте (справа вверху от зрачка в покое), виден только внутри текущего зрачка
-        if (VIOLET && rv > .9) {
+        if (VIOLET && rv > 0) {   // блик гаснет вместе с глазом, по цифре, а не разом
           const pd = Math.hypot(u - pupX, (v - PUPIL.y) / aspect) / IRIS;
           const gd = Math.hypot(u0 - (PUPIL.x + IRIS * .17), (v0 - (PUPIL.y - IRIS * aspect * .15)) / aspect) / IRIS / blik.pr;
-          if (pd < PUPIL_R && gd < 1 && seeds[i] < .8) {
+          if (pd < PUPIL_R && gd < 1 && seeds[i] < .8 * Math.min(1, rv * 1.1) && seeds[i + 2] >= (state.sat || 0)) {   // блик растворяется, когда проявляется планета
             if (Math.random() < flick) seeds[i + 1] = Math.random();
-            ctx.drawImage(atlasVio, Math.floor(seeds[i + 1] * 10) * c, Math.min(2, Math.floor((1 - gd) * 3)) * c, c, c, x * c, y * c, c, c);
+            ctx.drawImage(atlasVio, Math.floor(seeds[i + 1] * 10) * c, Math.min(2, Math.floor((1 - gd) * 3)) * c, c, c, X * c, y * c, c, c);
             continue;
           }
         }
@@ -343,32 +357,55 @@
         const digit = Math.floor(seeds[i + 1] * 10), level = Math.min(LEVELS - 1, Math.floor(l * LEVELS));
         const cell = i / 3, ir = Math.hypot(u - pupX, (v - PUPIL.y) / aspect) / IRIS;
         // брызги блика на радужке: редкие цифры в области блика, загораются и гаснут
-        if (VIOLET && rv > .9 && seeds[i + 2] < blik.dens) {
+        if (VIOLET && rv > 0 && seeds[i + 2] < blik.dens * Math.min(1, rv * 1.1)) {
           const pd = Math.hypot(u - pupX, (v - PUPIL.y) / aspect) / IRIS;
           const gd = Math.hypot(u0 - BLIK_AT.x, (v0 - BLIK_AT.y) / aspect) / IRIS / blik.r;
           if (pd > IRIS_IN && pd < IRIS_OUT && gd < 1) {
             const tw = Math.sin(t / 900 + seeds[i + 2] * 60);
             if (tw > 0) {
-              ctx.drawImage(atlas, digit * c, level * c, c, c, x * c, y * c, c, c);
+              ctx.drawImage(atlas, digit * c, level * c, c, c, X * c, y * c, c, c);
               ctx.globalAlpha = state.alpha * Math.min(1, tw * 1.6);
-              ctx.drawImage(atlasVio, digit * c, Math.min(2, Math.floor((1 - gd) * 3)) * c, c, c, x * c, y * c, c, c);
+              ctx.drawImage(atlasVio, digit * c, Math.min(2, Math.floor((1 - gd) * 3)) * c, c, c, X * c, y * c, c, c);
               ctx.globalAlpha = state.alpha;
               continue;
             }
           }
         }
-        ctx.drawImage(atlas, digit * c, level * c, c, c, x * c, y * c, c, c);
+        ctx.drawImage(atlas, digit * c, level * c, c, c, X * c, y * c, c, c);
         // случайные фиолетовые вспышки: глаз «выхватывает» смысл, чаще у радужки, больше при прокрутке
         if (VIOLET && rv >= 1) {
           if (Math.random() < flashRate * (ir < 1.6 ? 6 : 1)) flashT[cell] = t;
           const ft = (t - flashT[cell]) / FLASH_MS;
           if (ft >= 0 && ft < 1) {
             ctx.globalAlpha = state.alpha * Math.sin(ft * Math.PI);
-            ctx.drawImage(atlasFlash, digit * c, level * c, c, c, x * c, y * c, c, c);
+            ctx.drawImage(atlasFlash, digit * c, level * c, c, c, X * c, y * c, c, c);
             ctx.globalAlpha = state.alpha;
           }
         }
       }
     }
+    if (state.lines) drawLines();
   }
-})();
+  // глаз из линий: каждая строка — одна линия. «толщина» — штрих толще там, где светлее; «рельеф» — линия поднимается над светлым
+  let lum = null;
+  function drawLines() {
+    const c = CELL * dpr, ridge = state.lines === 'ridge', step = ridge ? 3 : 2;
+    ctx.strokeStyle = '#f2f0eb'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let y = 0; y < rows; y += step) {
+      const cy = (y + .5) * c;
+      if (ridge) {
+        ctx.beginPath(); let on = false;
+        for (let x = 0; x < cols; x++) { const l = lum[y * cols + x]; const px = (x + .5) * c, py = cy - l * c * 4.2;
+          if (l < .04) { on = false; continue; } on ? ctx.lineTo(px, py) : ctx.moveTo(px, py); on = true; }
+        ctx.lineWidth = 1.1 * dpr; ctx.globalAlpha = state.alpha; ctx.stroke();
+      } else {
+        for (let x = 0; x < cols; x++) { const l = lum[y * cols + x]; if (l < .05) continue;
+          ctx.lineWidth = Math.max(.4 * dpr, l * c * 1.5); ctx.globalAlpha = state.alpha * Math.min(1, .35 + l);
+          ctx.beginPath(); ctx.moveTo(x * c, cy); ctx.lineTo((x + 1) * c, cy); ctx.stroke(); }
+      }
+    }
+    ctx.globalAlpha = state.alpha;
+  }
+  return state;
+};
+window.eyeDigits = makeEye(document.getElementById('eyeCanvas'));
