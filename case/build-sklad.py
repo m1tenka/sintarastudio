@@ -68,7 +68,15 @@ for a, b in T:
     if a not in s: raise SystemExit('не найдено: ' + a[:80])
     s = s.replace(a, b)
 # на сайте кнопка «Replay» не нужна
-s = s.replace('</style>', '.presets{display:none!important}</style>', 1)
+s = s.replace('</style>', '.presets{display:none!important}\n'
+              'html.card,html.card body{background:transparent;overflow:hidden}html.card .main{box-shadow:none}'
+              'html.card .stage>:not(#main){visibility:hidden}html.card .toast{white-space:nowrap}</style>', 1)
+CARD_JS = ("const CARD=new URLSearchParams(location.search).has('card'); if(CARD) document.documentElement.classList.add('card');\n"
+           "$('#reply').onclick=()=>{if(!CARD) return open($('#drawer')); if(replied){answered(false); hideToast();} else $('#send').click();};\n"
+           "function cardFit(){const s=innerWidth/344, st=$('#stage'); st.style.zoom=s; st.style.left='-1071px'; st.style.top='-107px';}\n"
+           "if(CARD){addEventListener('resize',cardFit); cardFit();}\n")
+assert s.count('\nplay();') == 1
+s = s.replace('\nplay();', '\n' + CARD_JS + 'play();')
 (out / 'index.html').write_text(s, encoding='utf-8')
 # проверка: кириллица осталась только в комментариях и в раскладке клавиш (т/с/ы = n/c/s)
 left = [l for l in re.sub(r'/\*.*?\*/|<!--.*?-->|//[^\n]*', '', s, flags=re.S).splitlines() if re.search('[А-Яа-яЁё]', l) and "k==='т'" not in l]

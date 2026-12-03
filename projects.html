@@ -633,12 +633,18 @@ html[lang="en"] .hero-foot{padding-left:0}
 .case-back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--tx);transition:color .2s}
 .case-back:hover{color:var(--fg)}
 .case-back:focus-visible,.case-talk:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.case-shot{position:relative;overflow:hidden;max-width:100%;margin:clamp(20px,3svh,32px) auto 0;background:#ededeb}   /* экран кейса по центру: работа уезжает сюда влево */
+.case-shot{position:relative;overflow:hidden;max-width:100%;margin:clamp(20px,3svh,32px) 0 0;background:#ededeb}   /* экран кейса от левой линии, как заголовок и текст */
 .case-shot>img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .case-shot iframe{position:absolute;left:0;top:0;width:1678px;height:1162px;border:0;transform-origin:0 0;opacity:0;transition:opacity .3s}
 .case-shot iframe.ready{opacity:1}
-.sk-shot{width:min(100%,calc(clamp(380px,43vw,620px) * 1.5));aspect-ratio:3/2}.sk-shot iframe{width:100%;height:100%}   /* Sklad.kz сам масштабируется под рамку */
-.case-note{margin-top:14px;font-size:14px;color:var(--gr);text-align:center}
+.sk-shot{width:min(100%,calc((100svh - 128px) * 1.5));aspect-ratio:3/2}.sk-shot iframe{width:100%;height:100%}   /* живой экран сам масштабируется под рамку и целиком помещается в окно */
+.sk-shot.sk-card{width:100%;aspect-ratio:344/var(--card-h,392);background:none}.sk-shot.sk-card>img{display:none}   /* телефон: одна живая карточка, снизу место под уведомление */
+.case-full{display:none;margin-top:12px;min-height:44px;align-items:center;font-size:16px;color:var(--fg)}
+.note-m{display:none}
+.sk-phone{display:none;width:100%;max-width:390px;height:auto;margin-top:clamp(20px,3svh,32px);border-radius:32px}
+.cs-phones-flat img{height:auto;border-radius:32px}
+@media (max-width:767px) and (orientation:portrait){.sk-shot.has-phone{display:none}.sk-phone{display:block}.cs-phones-flat figure:first-child{display:none}.case-full{display:inline-flex}.note-d{display:none}.note-m{display:inline}}
+.case-note{margin-top:14px;font-size:14px;color:var(--gr)}
 .case-head{margin-top:clamp(40px,7svh,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);row-gap:16px;align-items:end}
 .case-meta{grid-column:1/-1;font-size:14px;color:var(--gr)}
 .case-title{font-weight:500;font-size:clamp(48px,7vw,104px);line-height:.95;letter-spacing:-.06em}
@@ -650,7 +656,8 @@ html[lang="en"] .hero-foot{padding-left:0}
 .case-sec ul{list-style:none;margin-top:16px;display:grid;gap:12px}.case-sec li{font-size:18px;line-height:1.35}
 .case-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(64px,10svh,120px);padding-top:24px;border-top:1px solid rgba(242,240,235,.14)}
 .case-talk{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--vio);color:#fff;font-size:16px;font-weight:500}
-@media (max-width:900px){.top{background:var(--bg)}}   /* на телефоне логотип и «Menu» не ложатся на текст */
+.case-doc .top{background:var(--bg)}   /* на страницах кейсов меню не ложится на текст и светлый экран */
+@media (orientation:landscape) and (max-height:500px){.case-doc .top .wrap{height:60px}.case-doc .rail .logo{top:19px}.case-in{padding-top:72px}.sk-shot{width:min(100%,calc((100svh - 72px) * 1.5))}}   /* телефон боком: шапка ниже, экран целиком в окне */
 @media (max-width:900px){.case-head{grid-template-columns:1fr}.case-sec{grid-template-columns:1fr}.case-foot{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.case-shot iframe{transition:none}}
 
@@ -825,7 +832,7 @@ a.pj-it:hover .pj-img img{transform:scale(1.03)}
 .cs-hero .case-title{margin-top:14px}.cs-hero .case-lead{margin-top:20px}
 .cs-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(32px,5svh,48px);padding-top:16px;border-top:1px solid rgba(242,240,235,.14)}
 .cs-facts dt{font-size:13px;color:var(--gr)}.cs-facts dd{margin-top:6px;font-size:16px}
-.cs-hero+.case-shot{margin-top:clamp(40px,6svh,64px)}
+.cs-hero+.case-shot{margin-top:clamp(28px,4svh,48px)}
 .cs-k{font-size:14px;color:var(--gr)}
 .cs-nc{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:clamp(96px,14svh,160px);padding-top:20px;border-top:1px solid rgba(242,240,235,.14)}
 .cs-nc>div:last-child{padding-top:64px}
@@ -859,6 +866,14 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
 .cs-steps li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(242,240,235,.14)}
 .cs-steps li:last-child{border-bottom:1px solid rgba(242,240,235,.14)}
 .cs-steps b{font-weight:400;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}.cs-steps span{font-size:15px;color:var(--tx)}.cs-steps i{font-style:normal;font-size:13px;color:var(--gr)}
+/* решения под живым экраном: снимок блока и текст, стороны чередуются */
+.cs-sol-it{display:grid;grid-template-columns:fit-content(62%) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,9svh,104px)}
+.cs-sol-it:nth-of-type(even){grid-template-columns:minmax(0,1fr) fit-content(62%)}.cs-sol-it:nth-of-type(even)>.cs-sol-img{order:2}.cs-sol-it:nth-of-type(even)>div:last-child{justify-self:end}
+.cs-sol-img img{display:block;max-width:100%;height:auto;border-radius:20px}   /* все вырезки в одном масштабе: 1:1 к экрану в 1440 */
+.cs-sol-it:nth-of-type(even)>.cs-sol-img img{margin-left:auto}
+.cs-sol-h{font-weight:500;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+@media (max-width:599px),(max-width:900px) and (orientation:portrait){.cs-sol-it,.cs-sol-it:nth-of-type(even){grid-template-columns:1fr;gap:20px}.cs-sol-it:nth-of-type(even)>.cs-sol-img{order:0}.cs-sol-it:nth-of-type(even)>div:last-child{justify-self:start}.cs-sol-it:nth-of-type(even)>.cs-sol-img img{margin-left:0}}
+   /* телефон боком: снимок и текст рядом */
 .cs-next{display:block;margin-top:clamp(120px,16svh,200px);color:var(--fg)}
 .cs-next-n{margin-top:8px;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.05em}
 .cs-next-img{margin-top:28px;aspect-ratio:1678/1000;overflow:hidden}.cs-next-img img{width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .9s var(--ease)}
@@ -891,7 +906,7 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
   <div class="case-in">
     <a class="case-back" href="./#system">← Back to work</a>
     <h1 class="pj-title">All projects.<br><span>Five systems we helped grow.</span></h1>
-    <div class="pj-grid"><div class="pj-col"><a class="pj-it" href="case-sintara-rent.html"><div class="pj-img"><img src="img/crm-main.webp?v=3" alt="Sintara Rent" loading="lazy" decoding="async"></div><p class="pj-n">Sintara Rent →</p><p class="pj-d">CRM for car rental · Phuket</p></a><div class="pj-it"><div class="pj-img"><img src="img/case-zefstar.webp?v=2" alt="ZefStar" loading="lazy" decoding="async"></div><p class="pj-n">ZefStar</p><p class="pj-d">Ad network website · Phuket</p></div><a class="pj-it" href="case-sklad.html"><div class="pj-img"><img src="img/case-sklad-live.webp" alt="Sklad.kz" loading="lazy" decoding="async"></div><p class="pj-n">Sklad.kz →</p><p class="pj-d">Inventory system: ERP, CRM and warehouse · Kazakhstan</p></a></div><div class="pj-col pj-col-r"><div class="pj-it"><div class="pj-img"><img src="img/case-logistics-ui-en.webp" alt="logistics.kaz" loading="lazy" decoding="async"></div><p class="pj-n">logistics.kaz</p><p class="pj-d">CRM for logistics · Almaty</p></div><div class="pj-it"><div class="pj-img"><img src="img/case-rent.webp" alt="UNICAR" loading="lazy" decoding="async"></div><p class="pj-n">UNICAR</p><p class="pj-d">Booking website · Phuket</p></div></div></div>
+    <div class="pj-grid"><div class="pj-col"><a class="pj-it" href="case-sintara-rent.html"><div class="pj-img"><img src="img/crm-main.webp?v=3" alt="Sintara Rent" loading="lazy" decoding="async"></div><p class="pj-n">Sintara Rent →</p><p class="pj-d">CRM for car rental · Phuket</p></a><div class="pj-it"><div class="pj-img"><img src="img/case-zefstar.webp?v=2" alt="ZefStar" loading="lazy" decoding="async"></div><p class="pj-n">ZefStar</p><p class="pj-d">Ad network website · Phuket</p></div><a class="pj-it" href="case-sklad.html"><div class="pj-img"><img src="img/case-sklad-live.webp" alt="Sklad.kz" loading="lazy" decoding="async"></div><p class="pj-n">Sklad.kz →</p><p class="pj-d">Inventory system: ERP, CRM and warehouse · Kazakhstan</p></a></div><div class="pj-col pj-col-r"><a class="pj-it" href="case-logistics.html"><div class="pj-img"><img src="img/case-logistics-live.webp" alt="logistics.kaz" loading="lazy" decoding="async"></div><p class="pj-n">logistics.kaz →</p><p class="pj-d">Warehouse system · Almaty</p></a><div class="pj-it"><div class="pj-img"><img src="img/case-rent.webp" alt="UNICAR" loading="lazy" decoding="async"></div><p class="pj-n">UNICAR</p><p class="pj-d">Booking website · Phuket</p></div></div></div>
     <div class="case-foot"><a class="case-back" href="./#system">← Back to work</a><a class="case-talk" href="./#contact">Let’s talk about your business</a></div>
   </div>
 </main>

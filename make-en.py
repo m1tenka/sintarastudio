@@ -42,11 +42,11 @@ for ru, en, cap in [('Смотрим <br>со стороны', 'Step <br>back', 
 
 # работы: стопка кейсов (Figma 36:157) — слева стоят заголовок и описание кейса, справа листаются карточки, следующая наезжает на предыдущую
 CASES = [('Sintara Rent', 'car rental', 'Phuket', 'img/crm-main.webp?v=3', 'Nobody knew which cars stood idle.', 'The whole fleet on one screen.'),
-         ('logistics.kaz', 'logistics', 'Almaty', 'img/case-logistics-ui-en.webp', 'Orders lived in five chats and a spreadsheet.', 'One pipeline from request to delivery.'),
+         ('logistics.kaz', 'logistics', 'Almaty', 'img/case-logistics-live.webp', 'Nobody saw the warehouse until a truck was late.', 'The whole shift on one screen.'),
          ('ZefStar', 'ad network', 'Phuket', 'img/case-zefstar.webp?v=2', 'Advertisers couldn’t see where their ads ran.', 'A live map of every screen.'),
          ('UNICAR', 'car booking', 'Phuket', 'img/case-rent.webp', 'Bookings came by phone and got lost.', 'A car booked in three taps.'),
          ('Sklad.kz', 'inventory system', 'Kazakhstan', 'img/case-sklad-live.webp', 'Stock lived in 1C, Excel and someone’s head.', 'Sales, warehouse and production in one system.')]   # shortcut: тексты Noticed/Changed кроме Sintara Rent — черновики, сверить с Димой
-CASE_PAGE = {'Sintara Rent': 'sintara-rent', 'Sklad.kz': 'sklad'}   # у кейса с отдельной страницей — переход
+CASE_PAGE = {'Sintara Rent': 'sintara-rent', 'logistics.kaz': 'logistics', 'Sklad.kz': 'sklad'}   # у кейса с отдельной страницей — переход
 def card(i, n, kind, where, im, *_):
     extra = f' data-case="{CASE_PAGE[n]}" tabindex="0" role="link" aria-label="{n}, open case"' if n in CASE_PAGE else ''
     return f'<div class="wk-slot"><figure class="wk-card"{extra}><img src="{im}" alt="" decoding="async" draggable="false"><figcaption><b>{n}</b><span>{i + 1} / {len(CASES)}</span></figcaption></figure></div>'

@@ -209,7 +209,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   .scan .beam{animation:none;top:110px}
   *{transition-duration:1ms!important}
 }
-.presets{display:none!important}</style>
+.presets{display:none!important}
+html.card,html.card body{background:transparent;overflow:hidden}html.card .main{box-shadow:none}html.card .stage>:not(#main){visibility:hidden}html.card .toast{white-space:nowrap}</style>
 </head>
 <body class="p-cascade">
 <div class="stage" id="stage">
@@ -503,6 +504,10 @@ addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA/.test(document.activ
  if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
  const k=e.key.toLowerCase(); if(k==='n'||k==='т') open($('#mOrder')); if(k==='c'||k==='с') open($('#mClient')); if(k==='s'||k==='ы') open($('#mScan'));});
 
+const CARD=new URLSearchParams(location.search).has('card'); if(CARD) document.documentElement.classList.add('card');
+$('#reply').onclick=()=>{if(!CARD) return open($('#drawer')); if(replied){answered(false); hideToast();} else $('#send').click();};
+function cardFit(){const s=innerWidth/344, st=$('#stage'); st.style.zoom=s; st.style.left='-1071px'; st.style.top='-107px';}
+if(CARD){addEventListener('resize',cardFit); cardFit();}
 play();
 </script>
 </body>

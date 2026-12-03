@@ -13,7 +13,7 @@ for h in ('#podhod', '#system', '#team', '#start', '#contact'):
 
 # пять работ галереей в две колонки: картинка сверху, подпись снизу; правая колонка чуть ниже (Figma 96:31)
 PROJECTS = [('Sintara Rent', 'CRM for car rental · Phuket', 'img/crm-main.webp?v=3', 'case-sintara-rent.html'),
-            ('logistics.kaz', 'CRM for logistics · Almaty', 'img/case-logistics-ui-en.webp', ''),
+            ('logistics.kaz', 'Warehouse system · Almaty', 'img/case-logistics-live.webp', 'case-logistics.html'),
             ('ZefStar', 'Ad network website · Phuket', 'img/case-zefstar.webp?v=2', ''),
             ('UNICAR', 'Booking website · Phuket', 'img/case-rent.webp', ''),
             ('Sklad.kz', 'Inventory system: ERP, CRM and warehouse · Kazakhstan', 'img/case-sklad-live.webp', 'case-sklad.html')]
