@@ -643,7 +643,7 @@ html[lang="en"] .hero-foot{padding-left:0}
 .note-m{display:none}
 .sk-phone{display:none;width:100%;max-width:390px;height:auto;margin-top:clamp(20px,3svh,32px);border-radius:32px}
 .cs-phones-flat img{height:auto;border-radius:32px}
-@media (max-width:767px) and (orientation:portrait){.sk-shot.has-phone{display:none}.sk-phone{display:block}.cs-phones-flat figure:first-child{display:none}.case-full{display:inline-flex}.note-d{display:none}.note-m{display:inline}}
+@media (max-width:767px) and (orientation:portrait){.case-shot.has-phone{display:none}.sk-phone{display:block}.dup-top figure:first-child{display:none}.case-full{display:inline-flex}.note-d{display:none}.note-m{display:inline}}
 .case-note{margin-top:14px;font-size:14px;color:var(--gr)}
 .case-head{margin-top:clamp(40px,7svh,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);row-gap:16px;align-items:end}
 .case-meta{grid-column:1/-1;font-size:14px;color:var(--gr)}
@@ -850,7 +850,7 @@ a.pj-it:hover .pj-img img{transform:scale(1.03)}
 .cs-blk{margin-top:clamp(120px,16svh,200px)}
 .cs-h{font-weight:500;font-size:clamp(32px,3.2vw,48px);line-height:1.05;letter-spacing:-.04em}.cs-h span{color:var(--gr)}
 .cs-txt{margin-top:16px;max-width:44ch;font-size:16px;line-height:1.5;color:var(--tx)}
-.cs-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(40px,6svh,64px);align-items:start}
+.cs-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:16px;margin-top:clamp(40px,6svh,64px);align-items:start}
 .cs-phones figure:nth-child(2){margin-top:120px}.cs-phones figure:nth-child(3){margin-top:48px}
 .cs-phones img{width:100%;max-width:340px;display:block;margin:0 auto}
 figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left}
@@ -861,18 +861,17 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
 .cs-cal{overflow:visible}.case-page{overflow-x:clip}
 .cs-mkt-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;margin-top:clamp(40px,6svh,64px);align-items:start}
 .cs-film video{display:block;width:100%;aspect-ratio:9/16;background:#19181c;object-fit:cover}
+.cs-film{position:relative}.cs-play{position:absolute;left:50%;top:calc(50% - 16px);translate:-50% -50%;width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(25,24,28,.35);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}.cs-play:hover{background:rgba(25,24,28,.6)}
 .cs-posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cs-posts img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .cs-steps{list-style:none;margin-top:clamp(32px,5svh,48px)}
 .cs-steps li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(242,240,235,.14)}
 .cs-steps li:last-child{border-bottom:1px solid rgba(242,240,235,.14)}
 .cs-steps b{font-weight:400;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}.cs-steps span{font-size:15px;color:var(--tx)}.cs-steps i{font-style:normal;font-size:13px;color:var(--gr)}
 /* решения под живым экраном: снимок блока и текст, стороны чередуются */
-.cs-sol-it{display:grid;grid-template-columns:fit-content(62%) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,9svh,104px)}
-.cs-sol-it:nth-of-type(even){grid-template-columns:minmax(0,1fr) fit-content(62%)}.cs-sol-it:nth-of-type(even)>.cs-sol-img{order:2}.cs-sol-it:nth-of-type(even)>div:last-child{justify-self:end}
+.cs-sol-it{display:grid;grid-template-columns:minmax(0,576px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,9svh,104px)}
 .cs-sol-img img{display:block;max-width:100%;height:auto;border-radius:20px}   /* все вырезки в одном масштабе: 1:1 к экрану в 1440 */
-.cs-sol-it:nth-of-type(even)>.cs-sol-img img{margin-left:auto}
 .cs-sol-h{font-weight:500;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
-@media (max-width:599px),(max-width:900px) and (orientation:portrait){.cs-sol-it,.cs-sol-it:nth-of-type(even){grid-template-columns:1fr;gap:20px}.cs-sol-it:nth-of-type(even)>.cs-sol-img{order:0}.cs-sol-it:nth-of-type(even)>div:last-child{justify-self:start}.cs-sol-it:nth-of-type(even)>.cs-sol-img img{margin-left:0}}
+@media (max-width:599px),(max-width:900px) and (orientation:portrait){.cs-sol-it{grid-template-columns:minmax(0,1fr);gap:20px}.cs-sol-img{overflow-x:auto;margin-right:calc(-1 * var(--pad));padding-bottom:10px}.cs-sol-img img{max-width:none}}
    /* телефон боком: снимок и текст рядом */
 .cs-next{display:block;margin-top:clamp(120px,16svh,200px);color:var(--fg)}
 .cs-next-n{margin-top:8px;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.05em}
@@ -908,13 +907,13 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
     <header class="cs-hero">
       <p class="case-meta">Kazakhstan · ERP, CRM and warehouse · 2026</p>
       <h1 class="case-title">Sklad.kz</h1>
-      <p class="case-lead">One system for a wholesale company: sales, stock, warehouse and production instead of 1C, Excel and chats.</p>
+      <p class="case-lead">Sales for a wholesale company: every order sees the stock behind it, instead of 1C, Excel and chats.</p>
     </header>
     <div class="case-shot sk-shot" id="caseShot" style="view-transition-name:crm-shot;--card-h:337"><img src="img/case-sklad-live.webp" alt="Sklad.kz, manager home screen"><iframe data-src="case/sklad/index.html" title="Sklad.kz, manager home screen, live screen" tabindex="-1"></iframe></div><a class="case-full" href="case/sklad/index.html">Open the full screen →</a>
-    <p class="case-note"><span class="note-d">The live home screen: reply to Arman Trade, open a quick action, switch the branch, hover the charts.</span><span class="note-m">The live priorities card: reply to Arman Trade and watch the queue move. The whole screen opens on a wider display.</span></p>
-    <dl class="cs-facts"><div><dt>Client</dt><dd>Wholesale packaging, Almaty</dd></div><div><dt>Role</dt><dd>Research, design, development</dd></div><div><dt>Timeline</dt><dd>3 months</dd></div><div><dt>Team</dt><dd>5 people</dd></div></dl>
+    <p class="case-note"><span class="note-d">The live home of the head of sales: reply to Arman Trade, open a quick action, switch the branch, point at the charts.</span><span class="note-m">The live priorities card: reply to Arman Trade and watch the queue move. The whole screen opens on a wider display.</span></p>
+    <dl class="cs-facts"><div><dt>Client</dt><dd>Wholesale packaging, Almaty</dd></div><div><dt>For whom</dt><dd>Head of sales and 9 managers</dd></div><div><dt>Timeline</dt><dd>4 months</dd></div><div><dt>Team</dt><dd>6 people</dd></div></dl>
 
-    <section class="cs-nc"><div><p class="cs-k">Noticed</p><p class="cs-big">Stock lived in 1C, Excel and someone’s head.</p></div><div><p class="cs-k">Changed</p><p class="cs-big">Sales, warehouse and production in one system.</p></div></section>
+    <section class="cs-nc"><div><p class="cs-k">Noticed</p><p class="cs-big">Stock lived in 1C, Excel and someone’s head.</p></div><div><p class="cs-k">Changed</p><p class="cs-big">Every order shows the stock behind it.</p></div></section>
 
     <section class="cs-res">
       <p class="cs-k">Result</p>
@@ -925,6 +924,11 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
           <tr><td>Order shortages</td><td>found at picking</td><td>seen at booking</td></tr><tr><td>Reply to a client</td><td>2 h</td><td>20 min</td></tr><tr><td>Stock counts</td><td>once a quarter</td><td>every day, by scanner</td></tr><tr><td>Where the data lives</td><td>1C, Excel, 6 chats</td><td>one system</td></tr></tbody></table>
         
       </div>
+    </section>
+
+    <section class="cs-blk cs-sol">
+      <h2 class="cs-h">What we decided.</h2>
+      <div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="Two things before lunch"><img src="img/sklad/priorities.webp" width="344" height="259" alt="" loading="lazy" style="width:344px"></div><div><h3 class="cs-sol-h">Two things before lunch</h3><p class="cs-txt">The blue card holds only what the manager must settle now: orders short on reserve and clients waiting longest. Reply to Arman Trade and the next client moves up.</p></div></div><div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="This week over the last"><img src="img/sklad/week.webp" width="574" height="330" alt="" loading="lazy" style="width:574px"></div><div><h3 class="cs-sol-h">This week over the last</h3><p class="cs-txt">Bars are hours of sales, the line is the trend, the dashed line is last week. Branch, channel and manager filters sit on the chart, not in a menu.</p></div></div><div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="One big number, four that explain it"><img src="img/sklad/sales.webp" width="368" height="330" alt="" loading="lazy" style="width:368px"></div><div><h3 class="cs-sol-h">One big number, four that explain it</h3><p class="cs-txt">The daily average is large. Order size, conversion, orders a day and repeat clients stay small, so the eye reads them in that order.</p></div></div><div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="The day by the hour"><img src="img/sklad/hours.webp" width="574" height="204" alt="" loading="lazy" style="width:574px"></div><div><h3 class="cs-sol-h">The day by the hour</h3><p class="cs-txt">Every square is an order. Past the orange line the pale squares are the forecast from last Friday, so a slow afternoon shows up while there is still time to call.</p></div></div>
     </section>
 
     <section class="cs-blk cs-proc">

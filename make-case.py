@@ -76,8 +76,8 @@ def page(fname, c):
     print(f'case-{fname}.html', len(head + body))
 
 def sol(title, items):
-    # решения под живым экраном: снимок блока + что придумали; стороны чередуются
-    rows = ''.join(f'<div class="cs-sol-it"><div class="cs-sol-img"><img src="{im}" width="{w}" height="{hh}" alt="" loading="lazy"></div><div><h3 class="cs-sol-h">{h}</h3><p class="cs-txt">{t}</p></div></div>' for im, w, hh, h, t in items)
+    # решения под живым экраном: снимок блока в масштабе 1:1 слева, текст справа; на телефоне снимок листается вбок
+    rows = ''.join(f'<div class="cs-sol-it"><div class="cs-sol-img" tabindex="0" aria-label="{h}"><img src="{im}" width="{w}" height="{hh}" alt="" loading="lazy" style="width:{w}px"></div><div><h3 class="cs-sol-h">{h}</h3><p class="cs-txt">{t}</p></div></div>' for im, w, hh, h, t in items)
     return f'''
     <section class="cs-blk cs-sol">
       <h2 class="cs-h">{title}</h2>
@@ -99,11 +99,11 @@ LIVE_JS = '''  // экран сам подгоняет масштаб под о�
   load(); mq.addEventListener('change', load);'''
 
 RENT = dict(
-    name='Sintara Rent', meta='Phuket · car rental CRM · 2025',
+    name='Sintara Rent', meta='Phuket · car rental CRM · 2026',
     lead='A CRM for a car rental: the fleet, bookings, handovers and money in one place.',
     facts=[('Client', 'Car rental, Phuket'), ('Role', 'Research, design, development'), ('Timeline', '2 months'), ('Team', '5 people')],
-    shot='<div class="case-shot" id="caseShot" style="view-transition-name:crm-shot"><img src="img/crm-main.webp?v=3" alt="Sintara Rent CRM, main screen"></div>',
-    note='The live main screen: hover the cards, scroll the cars, tick tasks in the day plan.',
+    shot='<div class="case-shot has-phone" id="caseShot" style="view-transition-name:crm-shot"><img src="img/crm-main.webp?v=3" alt="Sintara Rent CRM, main screen"></div><img class="sk-phone" src="img/rent/ph-today.webp?v=2" alt="Sintara Rent on the agent’s phone: today" width="390" height="805">',
+    note='<span class="note-d">The live main screen: open a card, scroll the cars, tick tasks in the day plan.</span><span class="note-m">The agent’s day on the phone: what to hand over and return. The live CRM screen opens on a wider display.</span>',
     noticed='Nobody knew which cars stood idle.', changed='The whole fleet on one screen.',
     num='73 <span>→</span> 87%', cap='fleet load over the season after the CRM',
     table=[('Response to a lead', '4 h', '9 min'), ('Lost leads', 'every fifth', 'almost zero'), ('Manual work', '12 h a week', '2 h'), ('Bookings in channels', 'WhatsApp, Excel, 4 chats', 'one window')],
@@ -112,10 +112,10 @@ RENT = dict(
     <section class="cs-blk cs-mob">
       <h2 class="cs-h">In the agent’s pocket.<br><span>Handover in five taps.</span></h2>
       <p class="cs-txt">The agent plans the day, hands over a car and takes payment from the phone.</p>
-      <div class="cs-phones">
+      <div class="cs-phones dup-top">
         <figure><img src="img/rent/ph-today.webp?v=2" alt="" loading="lazy"><figcaption>Today: what to hand over and return</figcaption></figure>
         <figure><img src="img/rent/ph-handover.webp?v=2" alt="" loading="lazy"><figcaption>Handover: photos, mileage, fuel, deposit</figcaption></figure>
-        <figure><img src="img/rent/ph-rental.webp?v=2" alt="" loading="lazy"><figcaption>Rental card with documents</figcaption></figure>
+        <figure><img src="img/rent/ph-rental-front.webp" alt="" loading="lazy"><figcaption>Rental card with documents</figcaption></figure>
       </div>
     </section>
 
@@ -128,7 +128,7 @@ RENT = dict(
       <h2 class="cs-h">Then we told the island.<br><span>SMM and a promo film.</span></h2>
       <p class="cs-txt">Fifteen posts and a 21-second film, built from the real CRM screens.</p>
       <div class="cs-mkt-row">
-        <figure class="cs-film"><video src="img/rent/promo.mp4" poster="img/rent/promo-poster.webp" playsinline preload="none" controls></video><figcaption>Promo film · 21 s</figcaption></figure>
+        <figure class="cs-film"><video src="img/rent/promo.mp4" poster="img/rent/promo-poster.webp" playsinline preload="none"></video><button class="cs-play" type="button" aria-label="Play the promo film"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><figcaption>Promo film · 21 s</figcaption></figure>
         <div class="cs-posts"><img src="img/rent/post-keys.webp" alt="" loading="lazy"><img src="img/rent/post-late.webp" alt="" loading="lazy"><img src="img/rent/post-durian.webp" alt="" loading="lazy"><img src="img/rent/post-photos.webp" alt="" loading="lazy"></div>
       </div>
     </section>
@@ -141,20 +141,26 @@ RENT = dict(
   const shot = document.getElementById('caseShot');
   const f = crmLive.make(true, () => back.click()); shot.append(f);
   const fit = () => { const cs = getComputedStyle(shot.parentElement), w = Math.min(shot.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), (innerHeight - (innerHeight <= 500 && innerWidth > innerHeight ? 72 : 128)) * crmLive.W / crmLive.H); shot.style.width = w + 'px'; shot.style.height = w * crmLive.H / crmLive.W + 'px'; f.style.transform = `scale(${w / crmLive.W})`; };
-  fit(); addEventListener('resize', fit);''')
+  fit(); addEventListener('resize', fit);
+  const film = document.querySelector('.cs-film video'), play = document.querySelector('.cs-play');
+  play.onclick = () => { film.controls = true; film.play(); play.remove(); };''')
 
 # shortcut: цифры результата и тексты Sklad.kz — черновики, сверить с Димой до публикации
 SKLAD = dict(
     name='Sklad.kz', meta='Kazakhstan · ERP, CRM and warehouse · 2026',
-    lead='One system for a wholesale company: sales, stock, warehouse and production instead of 1C, Excel and chats.',
-    facts=[('Client', 'Wholesale packaging, Almaty'), ('Role', 'Research, design, development'), ('Timeline', '3 months'), ('Team', '5 people')],
+    lead='Sales for a wholesale company: every order sees the stock behind it, instead of 1C, Excel and chats.',
+    facts=[('Client', 'Wholesale packaging, Almaty'), ('For whom', 'Head of sales and 9 managers'), ('Timeline', '4 months'), ('Team', '6 people')],
     shot=live('case/sklad/index.html', 'img/case-sklad-live.webp', 'Sklad.kz, manager home screen', 337),
-    note='<span class="note-d">The live home screen: reply to Arman Trade, open a quick action, switch the branch, hover the charts.</span><span class="note-m">The live priorities card: reply to Arman Trade and watch the queue move. The whole screen opens on a wider display.</span>',
-    noticed='Stock lived in 1C, Excel and someone’s head.', changed='Sales, warehouse and production in one system.',
+    note='<span class="note-d">The live home of the head of sales: reply to Arman Trade, open a quick action, switch the branch, point at the charts.</span><span class="note-m">The live priorities card: reply to Arman Trade and watch the queue move. The whole screen opens on a wider display.</span>',
+    noticed='Stock lived in 1C, Excel and someone’s head.', changed='Every order shows the stock behind it.',
     num='3 h <span>→</span> 15 min', num_cls=' cs-num-l', cap='to find out whether an order can ship today',
     table=[('Order shortages', 'found at picking', 'seen at booking'), ('Reply to a client', '2 h', '20 min'), ('Stock counts', 'once a quarter', 'every day, by scanner'), ('Where the data lives', '1C, Excel, 6 chats', 'one system')],
     res_img='',
-    blocks='',
+    blocks=sol('What we decided.', [
+        ('img/sklad/priorities.webp', 344, 259, 'Two things before lunch', 'The blue card holds only what the manager must settle now: orders short on reserve and clients waiting longest. Reply to Arman Trade and the next client moves up.'),
+        ('img/sklad/week.webp', 574, 330, 'This week over the last', 'Bars are hours of sales, the line is the trend, the dashed line is last week. Branch, channel and manager filters sit on the chart, not in a menu.'),
+        ('img/sklad/sales.webp', 368, 330, 'One big number, four that explain it', 'The daily average is large. Order size, conversion, orders a day and repeat clients stay small, so the eye reads them in that order.'),
+        ('img/sklad/hours.webp', 574, 204, 'The day by the hour', 'Every square is an order. Past the orange line the pale squares are the forecast from last Friday, so a slow afternoon shows up while there is still time to call.')]),
     steps=[('Research', 'Two weeks at the warehouse and in sales: every path of an order from Kaspi to the truck.', '2 weeks'), ('Prototype', 'Clickable home, stock and picking screens tested with managers.', '3 weeks'),
            ('Build', 'ERP, CRM and warehouse modules, the scanner flow and links to Kaspi and 1C.', '7 weeks'), ('Launch and support', 'We moved the catalog and stock, trained the team and stay close.', 'ongoing')],
     next=('Sintara Rent', 'case-sintara-rent.html', 'img/crm-main.webp?v=3'),
@@ -179,7 +185,7 @@ LOGISTICS = dict(
     <section class="cs-blk cs-mob">
       <h2 class="cs-h">On the floor, from the phone.</h2>
       <p class="cs-txt">The shift manager walks the warehouse. The same decisions fit in one hand, one main action at the bottom.</p>
-      <div class="cs-phones cs-phones-flat">
+      <div class="cs-phones cs-phones-flat dup-top">
         <figure><img src="img/logistics/ph-home.webp" alt="" loading="lazy" width="390" height="844"><figcaption>Home: what needs a decision now</figcaption></figure>
         <figure><img src="img/logistics/ph-receiving.webp" alt="" loading="lazy" width="390" height="844"><figcaption>Receiving: discrepancies before posting</figcaption></figure>
         <figure><img src="img/logistics/ph-discrepancy.webp" alt="" loading="lazy" width="390" height="844"><figcaption>Discrepancy: blind recounts by two people</figcaption></figure>

@@ -39,7 +39,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .branch svg{transition:transform var(--base) var(--ease)}
 .branch[aria-expanded=true] svg{transform:rotate(180deg)}
 .me{left:1286px;top:20px;display:flex;gap:12px;align-items:center}
-.me img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+.me .ini{display:grid;place-items:center;font-size:15px;font-weight:500;line-height:1;font-style:normal;background:#1d3557;color:#fff;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
 .me b{display:block;font-size:13px;font-weight:500}.me span{font-size:11px}
 
 /* меню */
@@ -220,14 +220,14 @@ html.card,html.card body{background:transparent;overflow:hidden}html.card .main{
   <label class="abs search enter" data-o="0"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Find client, order, Kaspi ID"><span class="kbd">Ctrl K</span></label>
   <button class="abs branch press enter" data-o="0" id="branch" aria-expanded="false">Almaty-North <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
   <div class="dd" id="branchDd" style="left:1100px;top:72px;position:absolute"></div>
-  <div class="abs me enter" data-o="0"><img src="assets/asel.jpg" alt=""><div><b>Asel</b><span>manager</span></div></div>
+  <div class="abs me enter" data-o="0"><i class="ini" aria-hidden="true">DS</i><div><b>Daniyar</b><span>head of sales</span></div></div>
 
   <!-- меню -->
   <nav class="abs menu enter" data-o="1" id="menu" aria-label="Sections"><div class="pillbg" id="pillbg"></div></nav>
 
   <!-- верх -->
-  <div class="abs hello enter" data-o="1">Good morning, Asel</div>
-  <div class="abs sub enter" data-o="1">Friday, October 17 · 3 items for today</div>
+  <div class="abs hello enter" data-o="1">Good morning, Daniyar</div>
+  <div class="abs sub enter" data-o="1">Friday, October 16 · 3 items for today</div>
   <button class="abs qa glass press enter" data-o="2" style="left:920px" data-act="order" aria-label="New order"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19 8H6.2"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/><path d="M19 1v6M16 4h6"/></svg><span class="tip">New order<kbd>N</kbd></span></button>
   <button class="abs qa glass press enter" data-o="2" style="left:968px" data-act="client" aria-label="New client"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span class="tip">New client<kbd>C</kbd></span></button>
   <button class="abs qa glass press enter" data-o="2" style="left:1016px" data-act="scan" aria-label="Scanner"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg><span class="tip">Scanner<kbd>S</kbd></span></button>
