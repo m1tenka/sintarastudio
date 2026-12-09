@@ -4,7 +4,6 @@ Next.js 16 + React 19 + Tailwind 4, статическая выгрузка в `
 
 - `npm run dev` — разработка на http://localhost:5312
 - `npm run build` — сборка в `out/` (адреса как у старого сайта: `/`, `ru.html`, `projects.html`, `case-*.html`)
-- `BASE_PATH=/sintarastudio npm run build` — сборка для m1tenka.github.io/sintarastudio (так собирает `deploy/pages.yml`, его нужно положить в `.github/workflows/`)
 
 Устройство:
 - `app/(en)` — главная, `app/(ru)/ru` — русская, `app/(case)` — кейсы и все проекты. У каждой группы свой `<html>` и свои стили (`en.css`, `ru.css` — перенесены дословно).
