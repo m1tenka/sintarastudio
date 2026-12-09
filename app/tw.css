@@ -1,0 +1,27 @@
+/* Tailwind без сброса стилей (preflight): старая вёрстка опирается на поведение браузера по умолчанию */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@fontsource/onest/300.css";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/600.css";
+@import "@fontsource/syncopate/400.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+/* токены — ссылки на переменные из основной таблицы стилей, значения живут там */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-tx: var(--tx);
+  --color-gr: var(--gr);
+  --color-vio: var(--vio);
+  --color-acc: rgb(var(--acc));
+  --spacing-pad: var(--pad);
+  --font-sans: Onest, system-ui, sans-serif;
+  --font-mono: "Martian Mono", monospace;
+  --font-logo: Syncopate, sans-serif;
+}
+
+/* размеры у картинок только бронируют место (пропорция), раскладку по-прежнему задают старые стили */
+@layer base { img[data-sz] { width: auto; height: auto; } }
