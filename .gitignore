@@ -1,13 +1,5 @@
-.impeccable.md
-# черновики и пробы — не часть сайта
-*.backup*
-proto-*.html
-logo.html
-logo-13.html
-logo-fonts.html
-typo-rules.html
-block2-variants.html
-card3-ideas.html
-cards-digits.html
-ripple.html
-do/
+node_modules
+.next
+out
+proverka
+shots
