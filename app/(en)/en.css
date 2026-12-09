@@ -878,7 +878,7 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
 @media (min-width:901px){
   .hnav.tnav a{font-size:14px}
   .cta-top{font-size:13px;padding:10px 18px}
-  .logo{top:36px}.case-doc .rail .logo{top:22px}
+  .logo{top:36px}.case-doc .rail .logo{top:32px}   /* на кейсах знак по центру ряда меню */
   .logo-mark{width:24px;height:24px}
   .logo-word{font-size:13px}
 }
