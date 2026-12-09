@@ -506,3 +506,12 @@ main:focus,section:focus{outline:0}
   .kt-in{display:flex;flex-direction:column-reverse;gap:28px;padding-top:88px;min-height:0}.kt-form{align-self:stretch;padding:20px}.kt-cv{flex:none;height:150px;min-height:0}.kt-title{margin-top:16px}
   .ft-top{grid-template-columns:1fr auto}.ft-say{grid-column:1/-1}.ft-up{align-self:start}.ft-b{flex-direction:column;gap:6px}
 }
+
+/* шапка на компьютере мельче (09.12, DESIGN.md «Шапка на компьютере») */
+@media (min-width:901px){
+  .hnav.tnav a{font-size:14px}
+  .cta-top{font-size:13px;padding:10px 18px}
+  .logo{top:36px}.case-doc .rail .logo{top:22px}
+  .logo-mark{width:24px;height:24px}
+  .logo-word{font-size:13px}
+}

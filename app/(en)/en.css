@@ -873,3 +873,12 @@ figure figcaption{margin-top:14px;font-size:14px;color:var(--gr);text-align:left
   .cs-steps li{grid-template-columns:1fr;gap:6px}
 }
 
+
+/* шапка на компьютере мельче (09.12, DESIGN.md «Шапка на компьютере») */
+@media (min-width:901px){
+  .hnav.tnav a{font-size:14px}
+  .cta-top{font-size:13px;padding:10px 18px}
+  .logo{top:36px}.case-doc .rail .logo{top:22px}
+  .logo-mark{width:24px;height:24px}
+  .logo-word{font-size:13px}
+}
